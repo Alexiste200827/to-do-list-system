@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">✓</div>
+      <div class="brand-text">
+        <h1>To-Do List System</h1>
+        <p>Less effort, more productivity</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search tasks..." />
+      <button id="clearSearchBtn" class="btn btn-ghost" title="Clear search">Clear</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls -->
+    <section class="controls">
+      <button id="openModalBtn" class="btn btn-primary">+ Add New Task</button>
+
+      <div class="selects">
+        <div class="field">
+          <label for="filterSelect">Filter</label>
+          <select id="filterSelect">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sortSelect">Sort By</label>
+          <select id="sortSelect">
+            <option value="created_desc">Created (Newest)</option>
+            <option value="created_asc">Created (Oldest)</option>
+            <option value="due_asc">Due Date (Soonest)</option>
+            <option value="due_desc">Due Date (Latest)</option>
+            <option value="priority_desc">Priority (High → Low)</option>
+            <option value="priority_asc">Priority (Low → High)</option>
+            <option value="status">Status (Pending first)</option>
+          </select>
+        </div>
+
+        <button id="resetBtn" class="btn btn-ghost" title="Reset filters & sort">Reset</button>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="table-card">
+      <div class="table-head">
+        <h2>Task List</h2>
+        <div class="hint">Tip: Click ✓ to complete, ↺ to undo</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Task Title</th>
+              <th>Description</th>
+              <th>Due Date</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTbody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty">
+        <div class="empty-box">
+          <h3>No tasks found</h3>
+          <p>Add a new task or adjust your search/filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary">
+      <div class="summary-card">
+        <h3>Status</h3>
+        <div class="summary-grid">
+          <div class="sum-item">
+            <span class="sum-label">Total Tasks</span>
+            <span id="sumTotal" class="sum-value">0</span>
+          </div>
+          <div class="sum-item">
+            <span class="sum-label">Pending</span>
+            <span id="sumPending" class="sum-value">0</span>
+          </div>
+          <div class="sum-item">
+            <span class="sum-label">Completed</span>
+            <span id="sumCompleted" class="sum-value">0</span>
+          </div>
+          <div class="sum-item">
+            <span class="sum-label">Overdue</span>
+            <span id="sumOverdue" class="sum-value">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-card danger-zone">
+        <h3>Data</h3>
+        <p class="muted">Your tasks are saved in your browser (LocalStorage).</p>
+        <button id="clearAllBtn" class="btn btn-danger">Clear All Tasks</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Task</h2>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="taskForm" class="modal-body">
+        <input type="hidden" id="taskId" value="" />
+
+        <div class="form-row">
+          <div class="field">
+            <label for="titleInput">Task Title *</label>
+            <input id="titleInput" type="text" maxlength="60" required placeholder="e.g., Submit ICT project plan"/>
+          </div>
+          <div class="field">
+            <label for="dueInput">Due Date</label>
+            <input id="dueInput" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="descInput">Description</label>
+          <textarea id="descInput" rows="3" maxlength="200" placeholder="Short details about the task..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="prioritySelect">Priority</label>
+            <select id="prioritySelect">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="statusSelect">Status</label>
+            <select id="statusSelect">
+              <option value="pending" selected>Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>© ICT Final Project • To-Do List System</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
